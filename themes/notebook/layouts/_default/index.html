@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="intro">
+    <h1>{{ site.Title }}</h1>
+    {{ with site.Params.description }}
+    <p class="intro-description">{{ . }}</p>
+    {{ end }}
+</section>
+
+<section class="post-list" aria-label="Posts">
+    {{ $pager := .Paginate (where site.RegularPages "Type" "in" site.MainSections) }}
+    {{ range $pager.Pages }}
+        {{ partial "post-item.html" . }}
+    {{ end }}
+</section>
+{{ end }}

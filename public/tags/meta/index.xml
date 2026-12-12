@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Meta on 11-55</title>
+		<link>http://127.0.0.1:1313/tags/meta/</link>
+		<description>Recent content in Meta on 11-55</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 12 Dec 2026 09:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="http://127.0.0.1:1313/tags/meta/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Hello, world</title>
+				<link>http://127.0.0.1:1313/blog/hello-world/</link>
+				<pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
+				<guid>http://127.0.0.1:1313/blog/hello-world/</guid>
+				<description>&lt;p&gt;The site is live. This starter post proves the pipeline works end to end: write a markdown file, run &lt;code&gt;hugo&lt;/code&gt;, and it&amp;rsquo;s on the page with the right styling, date, and tags.&lt;/p&gt;&#xA;&lt;p&gt;To start the next post:&lt;/p&gt;&#xA;&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;hugo new content blog/your-post-name.md&#xA;&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;That scaffolds a draft with &lt;code&gt;title&lt;/code&gt;, &lt;code&gt;date&lt;/code&gt;, &lt;code&gt;description&lt;/code&gt;, and &lt;code&gt;tags&lt;/code&gt; filled in. Set &lt;code&gt;draft: false&lt;/code&gt; when it&amp;rsquo;s ready to publish.&lt;/p&gt;&#xA;&lt;p&gt;Delete this post whenever you like — or edit it into something real.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

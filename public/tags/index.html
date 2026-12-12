@@ -1,113 +1,68 @@
 <!DOCTYPE html>
 <html lang="en-us">
 <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tags // 11-55: Trans-Neural Network</title>
-    <link rel="stylesheet" href="http://localhost:1313/css/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tags · 11-55</title>
+    
+    <link rel="alternate" type="application/rss+xml" href="../index.xml" title="11-55">
+    <link rel="stylesheet" href="../css/style.css">
     <script>
+        
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', saved || system);
+        })();
         function toggleTheme() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', targetTheme);
-            localStorage.setItem('theme', targetTheme);
+            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
         }
-        function toggleFX() {
-            const currentFX = document.documentElement.getAttribute('data-fx');
-            const targetFX = currentFX === 'on' ? 'off' : 'on';
-            document.documentElement.setAttribute('data-fx', targetFX);
-            localStorage.setItem('fx', targetFX);
-        }
-        
-        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        
-        const savedFX = localStorage.getItem('fx') || 'on';
-        document.documentElement.setAttribute('data-fx', savedFX);
     </script>
 </head>
 <body>
-    
-    <div class="dot-matrix-bg"></div>
-    <div class="dot-matrix-bulge"></div>
-    <script>
-        const updateFallback = () => {
-            document.documentElement.style.setProperty('--mouse-x', (window.innerWidth / 2) + 'px');
-            document.documentElement.style.setProperty('--mouse-y', (window.innerHeight / 2) + 'px');
-        };
-        updateFallback();
-        window.addEventListener('resize', updateFallback);
-        document.addEventListener('mousemove', (e) => {
-            document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
-            document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
-        });
-    </script>
-
-    <header class="header-global">
-        <div class="ticker-wrap">
-            <div class="ticker-content">
-                
-                    
-                        <span class="ticker-item cycle-text">/// NEW_INTEL: THE PFHOR ENCOUNTER: SECTOR 7</span>
-                        <span class="ticker-item">[SECRET]</span>
-                    
-                        <span class="ticker-item cycle-text">/// NEW_INTEL: TERMINAL ACCESS: PROTOCOL 11-55</span>
-                        <span class="ticker-item">[TOP_SECRET]</span>
-                    
-                    
-                    
-                        <span class="ticker-item cycle-text">/// NEW_INTEL: THE PFHOR ENCOUNTER: SECTOR 7</span>
-                        <span class="ticker-item">[SECRET]</span>
-                    
-                        <span class="ticker-item cycle-text">/// NEW_INTEL: TERMINAL ACCESS: PROTOCOL 11-55</span>
-                        <span class="ticker-item">[TOP_SECRET]</span>
-                    
-                
-            </div>
-        </div>
-
-        <nav class="nav-fixed">
-            <a href="http://localhost:1313/" class="nav-brand">
-                <div style="width: 10px; height: 10px; border-radius: 50%;" class="cycle-bg"></div>
-                11-55_NODE
-            </a>
-            <div class="nav-links">
-                <a href="http://localhost:1313/">ARCHIVE</a>
-                <a href="/about">INTEL</a>
-                <button class="theme-btn" onclick="toggleFX()">FX_TOGGLE</button>
-                <button class="theme-btn" onclick="toggleTheme()">THEME_SWITCH</button>
-            </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+    <div class="site-header-inner">
+        <a href="../" class="site-title">11-55</a>
+        <nav class="site-nav" aria-label="Main">
+            
+            <a href="../about/">About</a>
+            
+            <a href="../contact/">Contact</a>
+            
+            <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle color theme">Theme</button>
         </nav>
-    </header>
+    </div>
+</header>
 
-    <main class="content-wrapper">
+    <main id="main" class="site-main">
         
-  <h1>Tags</h1>
-  
-  
-    <h2><a href="/tags/combat/">Combat</a></h2>
-  
-    <h2><a href="/tags/intel/">Intel</a></h2>
-  
-    <h2><a href="/tags/pfhor/">Pfhor</a></h2>
-  
-    <h2><a href="/tags/access/">Access</a></h2>
-  
-    <h2><a href="/tags/system/">System</a></h2>
-  
-    <h2><a href="/tags/terminal/">Terminal</a></h2>
-  
-    <h2><a href="/tags/blue/">Blue</a></h2>
-  
-    <h2><a href="/tags/green/">Green</a></h2>
-  
-    <h2><a href="/tags/red/">Red</a></h2>
-  
+<section class="intro">
+    <h1>Tags</h1>
+</section>
+
+<section class="post-list" aria-label="Posts">
+    
+        <article class="post-item">
+    <a class="post-item-link" href="../tags/meta/">
+        <span class="post-item-date">Dec 12, 2026</span>
+        <h2 class="post-item-title">Meta</h2>
+        
+    </a>
+</article>
+
+    
+</section>
 
     </main>
+    <footer class="site-footer">
+    <div class="site-footer-inner">
+        <span>&copy; 2026 11-55</span>
+        <a href="../index.xml">RSS</a>
+    </div>
+</footer>
 
-    <footer style="padding: 5vw; text-align: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.2em; border-top: 1px solid var(--border-color); margin-top: auto;">
-        UESC SECURE UPLINK // PROTOCOL 11-55 // EST. 2492
-    </footer>
 </body>
 </html>

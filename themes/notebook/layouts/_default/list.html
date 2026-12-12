@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="intro">
+    <h1>{{ .Title }}</h1>
+</section>
+
+<section class="post-list" aria-label="Posts">
+    {{ range .Paginator.Pages }}
+        {{ partial "post-item.html" . }}
+    {{ end }}
+</section>
+{{ end }}
