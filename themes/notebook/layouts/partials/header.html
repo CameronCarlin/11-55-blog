@@ -1,0 +1,11 @@
+<header class="site-header">
+    <div class="site-header-inner">
+        <a href="{{ site.Home.RelPermalink }}" class="site-title">{{ site.Title }}</a>
+        <nav class="site-nav" aria-label="Main">
+            {{ range site.Menus.main }}
+            <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+            {{ end }}
+            <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Toggle color theme">Theme</button>
+        </nav>
+    </div>
+</header>
