@@ -1,0 +1,18 @@
+{{- /* dict "page" . "i" index "last" bool "latest" bool */ -}}
+{{- $p := .page -}}
+{{- $xs := slice 0.5 0.25 0.7 0.4 0.8 0.35 -}}
+{{- $kinds := slice "jug" "sloper" "pinch" "edge" "crimp" "pocket" -}}
+{{- $x := index $xs (mod .i 6) -}}{{- $a := mul $x 100 -}}{{- $b := mul (index $xs (mod (add .i 1) 6)) 100 -}}
+{{- $topic := index site.Params.topics (index ($p.Params.tags | default (slice "")) 0) | default dict -}}
+<li class="entry{{ if .latest }} latest{{ end }}" style="--x: {{ $x }}">
+<time class="hand" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2 Jan" }}</time>
+{{ if not .last }}<svg class="climb" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M{{ $a }} 0C{{ $a }} 45 {{ $b }} 55 {{ $b }} 100" vector-effect="non-scaling-stroke"/></svg>{{ end }}
+{{ partial "hold.html" (dict "kind" (index $kinds (mod .i 6)) "colour" (partial "colour.html" $p)) }}
+<div class="body{{ if .latest }} slip{{ end }}">
+{{ if .latest }}<span class="tape" aria-hidden="true"></span>{{ with $topic.sticker }}{{ partial (printf "stickers/%s.html" .) "8deg" }}{{ end }}{{ end }}
+<h2 class="h2"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+<p{{ if not .latest }} class="soft"{{ end }}>{{ $p.Summary | plainify }}</p>
+<div class="tags">{{ partial "grade.html" $p }}{{ partial "tags.html" $p }}</div>
+</div>
+{{ if not .latest }}{{ with $topic.sticker }}{{ partial (printf "stickers/%s.html" .) (cond (eq (mod $.i 2) 0) "-6deg" "6deg") }}{{ end }}{{ end }}
+</li>

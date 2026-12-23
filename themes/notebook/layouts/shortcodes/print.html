@@ -1,0 +1,3 @@
+{{- /* Photo print with corners: {{< print src="wall.jpg" alt="..." >}}Caption{{< /print >}} */ -}}
+<figure class="print"><div class="photo"><img src="{{ .Get "src" | relURL }}" alt="{{ .Get "alt" }}" loading="lazy"><i class="corner tl"></i><i class="corner tr"></i><i class="corner br"></i><i class="corner bl"></i></div>
+{{ with trim .Inner "\n " }}<figcaption>{{ . | $.Page.RenderString }}</figcaption>{{ end }}</figure>

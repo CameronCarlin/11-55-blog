@@ -4,8 +4,6 @@ date: 2026-12-12T09:00:00Z
 draft: false
 description: "First post. The site is live and the writing pipeline works end to end."
 tags: ["meta"]
-grade: "V0"
-style: "Slab"
 ---
 
 The site is live. This starter post proves the pipeline works end to end: write a markdown file, run `hugo`, and it's on the page with the right styling, date, and tags.

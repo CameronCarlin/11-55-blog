@@ -1,0 +1,287 @@
+/* Hosted webfonts, open licence, copies in fonts/ */
+@font-face{font-family:"Vollkorn";src:url("fonts/vollkorn-latin-ext-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Vollkorn";src:url("fonts/vollkorn-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Vollkorn";src:url("fonts/vollkorn-latin-ext-wght-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Vollkorn";src:url("fonts/vollkorn-latin-wght-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Shantell Sans";src:url("fonts/shantell-sans-latin-ext-wght-normal.woff2") format("woff2");font-weight:300 800;font-style:normal;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Shantell Sans";src:url("fonts/shantell-sans-latin-wght-normal.woff2") format("woff2");font-weight:300 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* 11-55 · sticker journal on a route wall
+   Order: tokens, page, type, applied things (tape, stickers, slips), components, pages, motion. */
+
+/* ---------- 1. Fallback faces, metric-matched so nothing jumps ---------- */
+@font-face{font-family:"Vollkorn Fallback";src:local("Georgia");ascent-override:96.9%;descent-override:44.9%;size-adjust:98.3%}
+@font-face{font-family:"Shantell Fallback";src:local("Arial"),local("ArialMT");ascent-override:90%;descent-override:28.2%;line-gap-override:0%;size-adjust:113.3%}
+
+/* ---------- 2. Tokens ---------- */
+:root,[data-theme="light"]{
+  /* paper */
+  --desk:#ece2d1; --paper:#faf6ef; --slip:#fffdf8; --shade:#f3ecdf;
+  --rule:#e2d7c5; --dot:#e0d5c3;
+  /* ink */
+  --ink:#2c2620; --ink-soft:#6b5f52; --accent:#a8542f;
+  /* sticker brights: objects only */
+  --hold-yellow:#f6bd24; --quest-orange:#f0742e; --dash-blue:#1f56c9;
+  --cut:#ffffff; --on-bright:#2c2620; --on-blue:#ffffff;
+  /* bright as text or line: blue is the only one allowed */
+  --blue-ink:#1f56c9;
+  /* stamp inks */
+  --ink-sent:#b3441a; --ink-cleared:#1c4a9e; --ink-sealed:#7b2d50; --ink-kept:#3c6433;
+  /* light falling on things */
+  --lift-1:0 1px 1px rgba(74,48,20,.22),1px 2px 3px rgba(74,48,20,.14);
+  --lift-2:0 1px 1px rgba(74,48,20,.14),3px 6px 14px rgba(74,48,20,.16);
+  --lift-1f:drop-shadow(0 1px 1px rgba(74,48,20,.28)) drop-shadow(1px 2px 2px rgba(74,48,20,.16));
+  --lift-3f:drop-shadow(0 2px 1px rgba(74,48,20,.2)) drop-shadow(5px 10px 9px rgba(74,48,20,.22));
+  --tape-alpha:.86; --ink-blend:multiply; --route-alpha:.5;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .9' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .29 0 0 0 0 .14 0 0 0 .62 -.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.34'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --desk:#171310; --paper:#211d19; --slip:#2d2822; --shade:#2a2520;
+  --rule:#3a332b; --dot:#39322a;
+  --ink:#efe6d8; --ink-soft:#b5a894; --accent:#e8956b;
+  --hold-yellow:#f0b628; --quest-orange:#ea7431; --dash-blue:#386cd8;
+  --cut:#f3ead9; --on-bright:#2c2620; --on-blue:#ffffff;
+  --blue-ink:#8fb2ff;
+  --ink-sent:#f08a58; --ink-cleared:#8db0f5; --ink-sealed:#e091b5; --ink-kept:#9cc48d;
+  --lift-1:0 1px 1px rgba(0,0,0,.5),1px 2px 4px rgba(0,0,0,.35);
+  --lift-2:0 1px 1px rgba(0,0,0,.45),3px 8px 18px rgba(0,0,0,.4);
+  --lift-1f:drop-shadow(0 1px 1px rgba(0,0,0,.5)) drop-shadow(1px 2px 3px rgba(0,0,0,.35));
+  --lift-3f:drop-shadow(0 2px 1px rgba(0,0,0,.4)) drop-shadow(5px 10px 10px rgba(0,0,0,.45));
+  --tape-alpha:.9; --ink-blend:normal; --route-alpha:.55;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .9' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .74 0 0 0 0 .56 0 0 0 .5 -.21'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.2'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+:root{
+  /* two voices: printed, and written on afterwards */
+  --print:Vollkorn,"Vollkorn Fallback","Iowan Old Style",Charter,Georgia,serif;
+  --hand:"Shantell Sans","Shantell Fallback",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+  --type:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* size / line height. Lines land on the 32px dot grid wherever prose runs */
+  --t-note:400 14px/20px var(--hand);
+  --t-hand:500 16px/24px var(--hand);
+  --t-body:400 20px/32px var(--print);
+  --t-lede:italic 400 24px/32px var(--print);
+  --t-h3:700 24px/32px var(--print);
+  --t-h2:700 32px/36px var(--print);
+  --t-h1:800 64px/64px var(--print);
+  --s-4:4px; --s-8:8px; --s-12:12px; --s-16:16px; --s-20:20px; --s-24:24px; --s-32:32px;
+  --s-40:40px; --s-48:48px; --s-64:64px; --s-80:80px; --s-96:96px; --s-120:120px;
+  --grid:32px; --measure:640px;
+  --peel:cubic-bezier(.3,1.5,.5,1); --press:cubic-bezier(.2,0,.1,1);
+}
+
+/* ---------- 3. The page ---------- */
+.site{background-color:var(--desk);background-image:var(--grain);color:var(--ink);font:var(--t-body);
+  font-variant-numeric:oldstyle-nums;padding:var(--s-32);box-sizing:border-box;min-height:100%;-webkit-font-smoothing:antialiased}
+.site *{box-sizing:border-box}
+.site ::selection{background:var(--hold-yellow);color:#2c2620}
+.sheet{position:relative;isolation:isolate;max-width:1120px;margin:0 auto;padding:var(--s-40) var(--s-64) var(--s-64) var(--s-120);
+  background-color:var(--paper);
+  background-image:var(--grain),radial-gradient(circle at 16px 16px,var(--dot) 1.25px,transparent 1.75px);
+  background-size:240px 240px,var(--grid) var(--grid);
+  box-shadow:0 14px 18px -12px rgba(74,48,20,.35),-1px 0 0 rgba(74,48,20,.06)}
+/* deckled right edge, and the next page showing beneath it */
+.sheet::after,.sheet::before{content:"";position:absolute;top:0;bottom:0;left:100%;width:9px;background-color:var(--paper);
+  -webkit-mask:var(--deckle) 0 0/9px 260px repeat-y;mask:var(--deckle) 0 0/9px 260px repeat-y}
+.sheet::before{top:7px;bottom:-6px;width:14px;background-color:var(--shade);z-index:-1;filter:brightness(.95);
+  -webkit-mask-size:14px 340px;mask-size:14px 340px}
+:root{--deckle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 260' preserveAspectRatio='none'%3E%3Cpath d='M0 0H4L6 9 5 17 7 28 6 39 3 46 5 58 7 67 6 80 8 91 5 99 6 112 4 121 5 133 7 142 6 156 3 163 4 176 7 188 8 199 6 208 5 219 7 231 5 243 3 251 4 260H0Z'/%3E%3C/svg%3E")}
+/* punched holes: you can see the desk through them */
+.holes{position:absolute;left:28px;top:0;bottom:0;width:20px;pointer-events:none;
+  background:radial-gradient(circle at 10px 48px,var(--desk) 7px,rgba(74,48,20,.3) 7.5px,transparent 9px) 0 0/20px 96px repeat-y}
+
+/* ---------- 4. Type ---------- */
+:where(.site) :where(h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote){margin:0;padding:0}
+:where(.site) :where(ul,ol){list-style:none}
+:where(.site) :where(p,li){text-wrap:pretty}
+.h1{font:var(--t-h1);letter-spacing:-.02em;text-wrap:balance}
+.h2{font:var(--t-h2);letter-spacing:-.01em;text-wrap:balance}
+.h3{font:var(--t-h3);text-wrap:balance}
+.lede{font:var(--t-lede);color:var(--ink-soft);text-wrap:pretty}
+.hand{font:var(--t-hand)} .note{font:var(--t-note);color:var(--ink-soft)}
+.soft{color:var(--ink-soft)}
+
+/* ---------- 5. Things applied to the page ---------- */
+/* tape: flat, so no shadow. Colour from --tape */
+.tape{display:block;width:120px;height:28px;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.26) 9px 14px) var(--tape,var(--hold-yellow));
+  opacity:var(--tape-alpha);
+  clip-path:polygon(0 0,3px 12%,0 25%,3px 37%,0 50%,3px 62%,0 75%,3px 88%,0 100%,100% 100%,calc(100% - 3px) 88%,100% 75%,calc(100% - 3px) 62%,100% 50%,calc(100% - 3px) 37%,100% 25%,calc(100% - 3px) 12%,100% 0)}
+.tape.dots{background:radial-gradient(circle at 7px 7px,rgba(255,255,255,.6) 2.4px,transparent 3px) 0 0/14px 14px var(--tape,var(--hold-yellow))}
+.tape.plain{background:var(--tape,var(--hold-yellow))}
+/* drawn stickers: the die-cut border lives in the SVG */
+.sticker{display:block;filter:var(--lift-1f);transform:rotate(var(--r,-4deg));transition:transform .22s var(--peel),filter .22s}
+.sticker .cut{fill:var(--cut);stroke:var(--cut);stroke-width:9;stroke-linejoin:round}
+/* word stickers: tags */
+.tag{display:inline-block;font:600 16px/20px var(--hand);text-decoration:none;color:var(--on-bright);background:var(--sticker,var(--cut));
+  border:3px solid var(--cut);border-radius:9px 12px 10px 13px/12px 9px 13px 10px;padding:3px 11px 4px;box-shadow:var(--lift-1);
+  transform:rotate(var(--r,-1.5deg));transition:transform .18s var(--peel),box-shadow .18s}
+.tag:nth-child(even){--r:1.2deg}
+.tag.blue{color:var(--on-blue)}
+a.tag:hover{transform:rotate(calc(var(--r,-1.5deg)*-1)) translateY(-3px);box-shadow:var(--lift-2)}
+/* grade: a bit of coloured tape with marker on it, the way setters do it */
+.grade{display:inline-block;font:700 16px/28px var(--hand);padding:0 12px;color:var(--on-bright);background:var(--g,var(--hold-yellow));transform:rotate(-2deg);
+  clip-path:polygon(0 0,3px 25%,0 50%,3px 75%,0 100%,100% 100%,calc(100% - 3px) 75%,100% 50%,calc(100% - 3px) 25%,100% 0)}
+.grade.mid{--g:var(--quest-orange)} .grade.hard{--g:var(--dash-blue);color:var(--on-blue)}
+/* slip: a loose piece of paper stuck down */
+.slip{position:relative;background-color:var(--slip);background-image:var(--grain);box-shadow:var(--lift-2);padding:var(--s-32)}
+
+/* ---------- 6. Header, wordmark, footer ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-16);flex-wrap:wrap}
+.mark{display:inline-flex;align-items:center;text-decoration:none;color:inherit;font:900 44px/1 var(--print);font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.mark b{font-weight:900;-webkit-text-stroke:.14em var(--cut);paint-order:stroke fill;filter:var(--lift-1f);position:relative}
+.mark b:first-child{color:var(--hold-yellow);transform:rotate(-4deg)} .mark b:last-child{color:var(--dash-blue);transform:rotate(3deg)}
+.mark .tape{--tape:var(--quest-orange);width:.86em;height:.26em;margin:0 -.13em;transform:rotate(-7deg);z-index:1;opacity:.95}
+.mark.big{font-size:176px}
+.nav{display:flex;align-items:center;gap:var(--s-8)}
+.nav a{font:var(--t-hand);color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;
+  background:linear-gradient(var(--hold-yellow),var(--hold-yellow)) 12px 32px/0 3px no-repeat;transition:background-size .2s var(--press)}
+.nav a:hover,.nav a[aria-current]{background-size:calc(100% - 24px) 3px;color:var(--ink)}
+.lights{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer;color:var(--ink)}
+.lights svg{width:32px;height:32px;display:block;transition:transform .3s var(--peel)} .lights:hover svg{transform:rotate(-14deg)}
+.site :focus-visible{outline:3px solid var(--blue-ink);outline-offset:3px;border-radius:6px}
+.foot{display:flex;align-items:center;gap:var(--s-24);margin-top:var(--s-80);padding-top:var(--s-32);
+  background:linear-gradient(90deg,var(--rule) 60%,transparent 0) 0 0/14px 2px repeat-x}
+.foot p{flex:1}
+.foot a{color:var(--accent)}
+/* an empty spot on the backing sheet. The sandwich is there from 11:55 to 12:00 */
+.lunch{width:88px;flex:none;overflow:visible}
+.lunch .ghost{fill:none;stroke:var(--ink-soft);stroke-width:2;stroke-dasharray:4 5}
+.lunch .now{display:none}
+.lunch[data-now] .now{display:block;filter:var(--lift-1f)} .lunch[data-now] .ghost{display:none}
+
+/* ---------- 7. Home ---------- */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-32);flex-wrap:wrap;margin:var(--s-64) 0 var(--s-80)}
+.mast p{max-width:320px;padding-bottom:var(--s-16)}
+.entry{position:relative;display:grid;grid-template-columns:72px 80px minmax(0,1fr) 120px;column-gap:var(--s-16);padding-bottom:var(--s-64)}
+.entry time{font:var(--t-hand);color:var(--ink-soft);text-align:right;padding-top:4px}
+.entry .hold{position:absolute;top:-4px;left:calc(88px + var(--x,.5)*80px - 20px);width:40px;height:40px;z-index:1;filter:var(--lift-1f);transition:transform .22s var(--peel)}
+.entry .climb{position:absolute;top:16px;left:88px;width:80px;height:100%;overflow:visible;fill:none;stroke:var(--ink-soft);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round;opacity:.75}
+.entry h2 a,.entry h3 a{color:inherit;text-decoration:none;background:linear-gradient(var(--hold-yellow),var(--hold-yellow)) 0 88%/0 .34em no-repeat;transition:background-size .28s var(--press)}
+.entry:hover h2 a,.entry:hover h3 a{background-size:100% .34em}
+[data-theme="dark"] .entry:hover :is(h2,h3) a{color:#fff;background-size:100% 3px;background-position:0 96%}
+.entry:hover .hold{transform:scale(1.14) rotate(-8deg)}
+.entry:hover .sticker{transform:rotate(calc(var(--r,-4deg) + 7deg)) translateY(-4px);filter:var(--lift-3f)}
+.entry .body{display:flex;flex-direction:column;gap:var(--s-8);grid-column:3}
+.entry .sticker{width:112px;justify-self:end}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s-8);align-items:center;padding-top:var(--s-4)}
+/* the latest entry is taped in; the rest are just written down */
+.entry.latest .body{grid-column:3/5;margin:-24px 0 0 -8px;padding:var(--s-32) 152px var(--s-32) var(--s-32)}
+.entry.latest .slip{transform:rotate(-.5deg)}
+.entry.latest .slip>.tape{position:absolute;top:-14px;left:40%;transform:rotate(-2deg)}
+.entry.latest .slip>.sticker{position:absolute;right:20px;top:28px;width:128px}
+
+/* ---------- 8. Post ---------- */
+.route{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:var(--route-alpha);
+  -webkit-mask:linear-gradient(90deg,#000 0 12%,rgba(0,0,0,.2) 24% 68%,#000 82%);mask:linear-gradient(90deg,#000 0 12%,rgba(0,0,0,.2) 24% 68%,#000 82%)}
+.route .line{fill:none;stroke:var(--ink-soft);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}
+.post{max-width:var(--measure);margin:var(--s-64) 0 0 var(--s-80)}
+/* problem card: the metadata */
+.card{display:flex;align-items:center;gap:var(--s-20);flex-wrap:wrap;margin:var(--s-32) 0 var(--s-48);padding:var(--s-16) var(--s-20);transform:rotate(-.4deg)}
+.card>.tape{position:absolute;width:72px;height:24px;right:32px;top:-12px;transform:rotate(4deg)}
+.card .grade{font-size:24px;line-height:44px;padding:0 16px}
+.card dl{display:flex;gap:var(--s-20);flex:1;flex-wrap:wrap}
+.card dt{font:var(--t-note);color:var(--ink-soft)} .card dd{font:600 16px/24px var(--hand)}
+.prose>*+*{margin-top:var(--s-32)}
+.prose p{text-wrap:pretty;hanging-punctuation:first}
+.prose a{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:auto;
+  background:linear-gradient(var(--hold-yellow),var(--hold-yellow)) 0 100%/0 100% no-repeat;transition:background-size .24s var(--press),color .1s}
+.prose a:hover{background-size:100% 100%;color:#2c2620;text-decoration-color:transparent}
+.prose h2{font:var(--t-h2);margin-top:var(--s-64)} .prose h3{font:var(--t-h3)}
+.prose code{font:16px/1 var(--type);background:var(--shade);padding:3px 6px;border-radius:4px}
+.prose blockquote{position:relative;font:var(--t-lede);padding:var(--s-24) var(--s-32);background:var(--shade);transform:rotate(.4deg);margin-inline:-16px;
+  clip-path:polygon(0 3px,12% 0,31% 3px,48% 1px,70% 3px,88% 0,100% 2px,99.6% 40%,100% 97%,82% 100%,66% 97%,45% 100%,27% 97%,9% 100%,0 98%,.4% 52%)}
+.prose pre{position:relative;font:16px/24px var(--type);padding:var(--s-24);overflow-x:auto;box-shadow:var(--lift-1);
+  background:linear-gradient(var(--rule) 1px,transparent 1px) 0 23px/24px 24px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 23px 0/24px 24px var(--slip)}
+.prose pre code{background:none;padding:0;font:inherit}
+.prose ul li{position:relative;padding-left:var(--s-32)}
+.prose ul li::before{content:"";position:absolute;left:4px;top:11px;width:12px;height:10px;background:var(--accent);border-radius:58% 42% 50% 50%/55% 60% 40% 45%}
+/* photo print with corners */
+.print{position:relative;margin-inline:-40px;transform:rotate(-.8deg)}
+.print .photo{position:relative;background:#fff;padding:12px;box-shadow:var(--lift-2)}
+[data-theme="dark"] .print .photo{background:#e9dfcd}
+.print .corner{position:absolute;width:36px;height:36px;background:var(--ink);clip-path:polygon(0 0,100% 0,0 100%)}
+[data-theme="dark"] .print .corner{background:#4a4037}
+.corner.tl{left:-5px;top:-5px}.corner.tr{right:-5px;top:-5px;transform:rotate(90deg)}.corner.br{right:-5px;bottom:-5px;transform:rotate(180deg)}.corner.bl{left:-5px;bottom:-5px;transform:rotate(270deg)}
+.print figcaption{font:var(--t-hand);color:var(--ink-soft);padding:var(--s-12) var(--s-16) 0}
+
+/* stamps */
+.stamps{margin-top:var(--s-80)}
+.stamps ul{display:flex;gap:var(--s-12);flex-wrap:wrap;margin:var(--s-24) 0 0 -10px}
+.stamp{display:block;width:136px;height:136px;padding:0;border:0;background:none;cursor:pointer;color:var(--k);transition:transform .16s var(--peel)}
+.stamp svg{display:block;width:100%;height:100%;overflow:visible}
+.stamp .edge{fill:transparent;stroke:currentColor;stroke-width:2.5;stroke-dasharray:5 6;stroke-linejoin:round}
+.kept .edge{stroke-width:2;stroke-dasharray:3 3.5}
+.stamp .key{fill:none;stroke:none}
+.stamp .art{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round} .stamp .art .f{fill:currentColor;stroke:none}
+.stamp text{font:800 17px var(--print);letter-spacing:.09em;fill:currentColor;text-anchor:middle}
+.stamp:hover{transform:translateY(-4px) rotate(2deg)} .stamp:active{transform:scale(.94);transition-duration:.05s}
+.stamp[aria-pressed="true"]{transform:rotate(var(--r,-7deg));mix-blend-mode:var(--ink-blend)}
+.stamp[aria-pressed="true"] svg{filter:url(#ink)}
+.stamp[aria-pressed="true"] .edge{fill:currentColor;stroke-dasharray:none}
+.stamp[aria-pressed="true"] .key{stroke:var(--paper);stroke-width:1.75}
+.stamp[aria-pressed="true"] .art{stroke:var(--paper)} .stamp[aria-pressed="true"] .art .f,.stamp[aria-pressed="true"] text{fill:var(--paper)}
+.sent{--k:var(--ink-sent);--r:-8deg}.cleared{--k:var(--ink-cleared);--r:5deg}.sealed{--k:var(--ink-sealed);--r:-4deg}.kept{--k:var(--ink-kept);--r:7deg}
+
+.nearby{margin-top:var(--s-80)}
+.nearby ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:var(--s-32);margin-top:var(--s-24)}
+.nearby .entry{display:block;padding:0 0 0 56px}.nearby .entry .hold{left:0;top:-2px}
+
+/* ---------- 9. Projects: unfinished thoughts ---------- */
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(272px,100%),1fr));gap:var(--s-48) var(--s-32);align-items:start;margin-top:var(--s-64)}
+.project{display:flex;flex-direction:column;gap:var(--s-12);padding:var(--s-32) var(--s-24) var(--s-24);transform:rotate(var(--r,-1deg));margin-top:var(--y,0);transition:transform .22s var(--peel)}
+.project:hover{transform:rotate(0) translateY(-4px)}
+.project>.tape{position:absolute;top:-14px;left:calc(50% - 48px);width:96px;transform:rotate(-3deg);--tape:var(--quest-orange)}
+.tally{display:flex;align-items:center;gap:var(--s-12);font:var(--t-note);color:var(--ink-soft)}
+.tally svg{height:24px;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;fill:none}
+
+/* ---------- 10. The torn page (404) ---------- */
+.torn{position:relative;min-height:640px;display:grid;place-items:center}
+/* what's left in the binding */
+.stub{position:absolute;left:0;top:0;bottom:0;width:104px;filter:var(--lift-1f);pointer-events:none}
+.stub i{position:absolute;inset:0;background-color:var(--slip);background-image:var(--grain);clip-path:var(--tear)}
+.stub .holes{z-index:1}
+.scrap{position:relative;width:min(560px,100%);transform:rotate(-3.5deg);filter:var(--lift-3f)}
+.scrap>div{padding:var(--s-64) var(--s-48) var(--s-64) var(--s-80);background-color:var(--slip);
+  background-image:var(--grain),radial-gradient(circle at 16px 16px,var(--dot) 1.25px,transparent 1.75px);background-size:240px 240px,32px 32px;clip-path:var(--tear)}
+.scrap .num{font:900 160px/.8 var(--print);font-variant-numeric:lining-nums;letter-spacing:-.03em;margin-bottom:var(--s-32)}
+
+/* ---------- 11. Phone ---------- */
+@media (max-width:760px){
+  .site{padding:0}
+  .sheet{padding:var(--s-16) var(--s-20) var(--s-48)} .sheet::before,.sheet::after,.holes{display:none}
+  .mark.big{font-size:104px} .mast{margin:var(--s-40) 0 var(--s-64);gap:var(--s-20)}
+  .h1{font-size:42px;line-height:44px}
+  .nav{gap:0;width:100%;margin-left:-8px} .nav a{padding:10px 8px;background-position:8px 32px} .nav a:hover,.nav a[aria-current]{background-size:calc(100% - 16px) 3px} .lights{margin:0 -8px 0 auto}
+  .entry{grid-template-columns:40px minmax(0,1fr);column-gap:var(--s-12)}
+  .entry time{grid-column:2;text-align:left;padding:0}
+  .entry .body,.entry.latest .body{grid-column:2;margin:0}
+  .entry .hold{left:calc(var(--x,.5)*40px - 17px);width:34px;height:34px} .entry .climb{left:0;width:40px}
+  .entry>.sticker{display:none}
+  .entry.latest .body{padding:var(--s-24) var(--s-20)} .entry.latest .slip>.sticker{width:72px;top:-30px;right:-4px}
+  .entry.latest .slip>.tape{left:112px;width:88px}
+  .card dl{order:3;flex-basis:100%} .card{justify-content:space-between} .card>.tape{right:50%}
+  .post{margin:var(--s-40) 0 0} .print,.prose blockquote{margin-inline:0} .prose blockquote{padding:var(--s-20)}
+  .stamps ul{display:grid;grid-template-columns:1fr 1fr;justify-items:center;margin-left:0}
+  .route{-webkit-mask:none;mask:none;opacity:.1}
+  .foot{gap:var(--s-16)}
+  .stub{display:none} .torn{min-height:0;padding:var(--s-48) 0;grid-template-columns:minmax(0,1fr)}
+  .scrap>div{padding:var(--s-48) var(--s-20) var(--s-48) var(--s-48)} .scrap .num{font-size:112px}
+}
+
+/* ---------- 12. Motion ---------- */
+@keyframes thunk{0%{transform:scale(1.5) rotate(0);opacity:0}55%{transform:scale(.95) rotate(var(--r));opacity:1}100%{transform:rotate(var(--r))}}
+.stamp.just[aria-pressed="true"]{animation:thunk .26s var(--press)}
+/* scroll moment: a second, solid copy of the route line draws itself as you read. Browsers without scroll timelines skip it */
+.route .rope{fill:none;stroke:var(--sticker);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;visibility:hidden}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes climb{to{stroke-dashoffset:0}}
+    .route .rope{visibility:visible;animation:climb linear both;animation-timeline:scroll()}}}
+@media (prefers-reduced-motion:reduce){.site *{animation:none!important;transition:none!important}}
+
+/* page shell */
+body{margin:0}
+.site{min-height:100vh}
+.print img{display:block;width:100%;height:auto}
+.prose img{max-width:100%;height:auto}

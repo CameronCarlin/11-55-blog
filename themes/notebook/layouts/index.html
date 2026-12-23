@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="mast">
+<h1 class="mark big" aria-label="11-55"><b>11</b><span class="tape" aria-hidden="true"></span><b>55</b></h1>
+<p class="lede">{{ site.Params.tagline }}</p>
+</div>
+{{ $posts := where site.RegularPages "Section" "blog" }}{{ $n := len $posts }}
+<ol>{{ range $i, $p := $posts }}{{ partial "entry.html" (dict "page" $p "i" $i "last" (eq (add $i 1) $n) "latest" (eq $i 0)) }}{{ end }}</ol>
+{{ end }}

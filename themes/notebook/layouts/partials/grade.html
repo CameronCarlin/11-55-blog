@@ -1,0 +1,6 @@
+{{- /* Length as a climbing grade. Pass a page. Front matter "grade" overrides (projects need it, they have no words yet). */ -}}
+{{- $w := .WordCount -}}
+{{- $n := 6 -}}
+{{- if lt $w 40 }}{{ $n = 0 }}{{ else if lt $w 80 }}{{ $n = 1 }}{{ else if lt $w 130 }}{{ $n = 2 }}{{ else if lt $w 220 }}{{ $n = 3 }}{{ else if lt $w 350 }}{{ $n = 4 }}{{ else if lt $w 600 }}{{ $n = 5 }}{{ end -}}
+{{- if isset .Params "grade" }}{{ $n = int .Params.grade }}{{ end -}}
+<span class="grade{{ if gt $n 4 }} hard{{ else if gt $n 2 }} mid{{ end }}">V{{ $n }}</span>

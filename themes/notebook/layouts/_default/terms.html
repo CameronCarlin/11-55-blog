@@ -1,0 +1,4 @@
+{{ define "main" }}
+<div class="mast"><h1 class="h1">{{ .Title }}</h1></div>
+<div class="tags">{{ range .Pages }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle | lower }}</a>{{ end }}</div>
+{{ end }}

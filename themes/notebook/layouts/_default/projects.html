@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ partial "ink-filter.html" . }}
+<div style="margin-top: 64px; max-width: 680px"><h1 class="h1">{{ .Title }}</h1><p class="lede" style="margin-top: 16px">{{ .Description }}</p></div>
+<ul class="wall">
+{{ $tilt := slice "-1.4deg" "1.1deg" "-.6deg" "1.3deg" "-1.2deg" ".8deg" }}{{ $drop := slice "0px" "28px" "8px" "0px" "24px" "4px" }}
+{{ range $i, $p := .Params.projects }}{{ $t := index site.Params.topics $p.topic | default dict }}
+<li class="slip project" style="--r: {{ index $tilt (mod $i 6) | safeCSS }}; --y: {{ index $drop (mod $i 6) | safeCSS }}">
+<span class="tape{{ if $p.sent }} plain{{ end }}" aria-hidden="true"{{ if $p.sent }} style="--tape: var(--rule)"{{ end }}></span>
+<h2 class="h3">{{ if $p.sent }}<a href="{{ $p.sent | relURL }}" style="color: inherit; text-underline-offset: 4px">{{ $p.title }}</a>{{ else }}{{ $p.title }}{{ end }}</h2>
+{{ if $p.sent }}<span class="stamp sent" aria-pressed="true" style="width: 116px; height: 116px; cursor: default; pointer-events: none">{{ partial "stamp-sent.html" . }}</span>{{ else }}<p class="hand soft">{{ $p.stuck }}</p>{{ end }}
+<p class="tally">{{ partial "tally.html" (int $p.goes) }}<span>{{ if $p.sent }}sent on go {{ $p.goes }}{{ else }}{{ $p.goes }} goes so far{{ end }}</span></p>
+<div class="tags"><span class="grade{{ if gt $p.grade 4 }} hard{{ else if gt $p.grade 2 }} mid{{ end }}">V{{ $p.grade }}</span><a class="tag{{ with $t.class }} {{ . }}{{ end }}" href="{{ printf "/tags/%s/" $p.topic | relURL }}" style="--sticker: {{ $t.colour | default "var(--cut)" | safeCSS }}">{{ $p.topic }}</a></div>
+</li>{{ end }}
+</ul>
+{{ end }}

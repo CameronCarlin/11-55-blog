@@ -1,74 +1,41 @@
-// Stamp reactions. Shared counts via /api/stamps (Cloudflare Pages Function + KV),
-// falling back to per-device localStorage when the API is unavailable.
+// Stamp reactions. Same storage as before the redesign: one JSON map per page
+// under localStorage key "stamps:<path>", plus shared counts via /api/stamps
+// (Cloudflare Pages Function + KV). Falls back to localStorage-only when the
+// API is unavailable.
+//
+// DOM hooks the redesign CSS expects: aria-pressed="true"/"false" on each
+// .stamp button, and the class "just" added on click only so the press
+// animation does not replay on page load.
 (function () {
-    var root = document.querySelector('.stamps');
-    if (!root) return;
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.stamp[data-stamp]'));
+    if (!buttons.length) return;
 
-    var key = root.getAttribute('data-stamp-key') || location.pathname;
-    var buttons = Array.prototype.slice.call(root.querySelectorAll('.stamp'));
-    var storageKey = 'stamps:' + key;
+    var key = 'stamps:' + location.pathname;
     var memory = {};
-    try { memory = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (e) { memory = {}; }
+    try { memory = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { memory = {}; }
 
-    function render(counts) {
-        buttons.forEach(function (btn) {
-            var name = btn.getAttribute('data-stamp');
-            var count = (counts && counts[name]) || 0;
-            btn.querySelector('.stamp-count').textContent = count;
-            btn.disabled = !!memory[name];
-            btn.classList.toggle('stamped', !!memory[name]);
-        });
-    }
-
-    function saveLocal(counts) {
-        try { localStorage.setItem(storageKey, JSON.stringify(counts)); } catch (e) { /* private mode */ }
-    }
-
-    function localCounts() {
-        var counts = {};
-        buttons.forEach(function (btn) {
-            counts[btn.getAttribute('data-stamp')] = memory[btn.getAttribute('data-stamp')] ? 1 : 0;
-        });
-        return counts;
-    }
-
-    function stamp(name, btn) {
-        if (memory[name]) return;
-        memory[name] = true;
-
-        // Optimistic: assume it worked, correct on response.
-        var counts = {};
-        buttons.forEach(function (b) {
-            var n = b.getAttribute('data-stamp');
-            counts[n] = (parseInt(b.querySelector('.stamp-count').textContent, 10) || 0) + (n === name ? 1 : 0);
-        });
-        render(counts);
-        saveLocal(counts);
-
-        fetch('/api/stamps', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: key, stamp: name })
-        })
-            .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
-            .then(function (data) { if (data && data.counts) render(data.counts); })
-            .catch(function () { /* offline or no KV binding: local state stands */ });
+    function save() {
+        try { localStorage.setItem(key, JSON.stringify(memory)); } catch (e) { /* private mode */ }
     }
 
     buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () { stamp(btn.getAttribute('data-stamp'), btn); });
+        var name = btn.getAttribute('data-stamp');
+        var on = !!memory[name];
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+            var now = btn.getAttribute('aria-pressed') !== 'true';
+            btn.setAttribute('aria-pressed', now ? 'true' : 'false');
+            btn.classList.toggle('just', now);
+            memory[name] = now;
+            if (!now) delete memory[name];
+            save();
+            if (now) {
+                fetch('/api/stamps', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key: location.pathname, stamp: name })
+                }).catch(function () { /* offline or no KV binding: local state stands */ });
+            }
+        });
     });
-
-    fetch('/api/stamps?key=' + encodeURIComponent(key))
-        .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
-        .then(function (data) {
-            var counts = data && data.counts ? data.counts : {};
-            // Merge: a locally stamped device shows at least its own stamp.
-            buttons.forEach(function (b) {
-                var n = b.getAttribute('data-stamp');
-                if (memory[n] && !counts[n]) counts[n] = 1;
-            });
-            render(counts);
-        })
-        .catch(function () { render(localCounts()); });
 })();

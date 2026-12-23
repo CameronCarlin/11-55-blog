@@ -1,3 +1,0 @@
-{{ $colors := slice "yellow" "blue" "pink" "green" "orange" }}
-{{ $color := index $colors (mod (hash.FNV32a .LinkTitle) (len $colors)) }}
-<a class="tag tag-{{ $color }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>

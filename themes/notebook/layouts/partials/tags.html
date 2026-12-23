@@ -1,0 +1,5 @@
+{{- /* Only the first tag is bright. The rest are plain white stickers. */ -}}
+{{- range $i, $t := .Params.tags -}}
+{{- $k := dict }}{{ if eq $i 0 }}{{ $k = index site.Params.topics $t | default dict }}{{ end -}}
+<a class="tag{{ with $k.class }} {{ . }}{{ end }}" href="{{ printf "/tags/%s/" (urlize $t) | relURL }}"{{ with $k.colour }} style="--sticker: {{ . | safeCSS }}"{{ end }}>{{ $t }}</a>
+{{- end -}}
