@@ -1,4 +1,5 @@
 <article class="post-item">
+    <span class="washi" aria-hidden="true"></span>
     <a class="post-item-link" href="{{ .RelPermalink }}">
         <span class="post-item-date">{{ .Date.Format "Jan 2, 2006" }}</span>
         <h2 class="post-item-title">{{ .Title }}</h2>
@@ -6,4 +7,9 @@
         <p class="post-item-summary">{{ truncate 180 . }}</p>
         {{ end }}
     </a>
+    {{ with .GetTerms "tags" }}
+    <div class="post-item-tags">
+        {{ range . }}{{ partial "tag-sticker.html" . }}{{ end }}
+    </div>
+    {{ end }}
 </article>
