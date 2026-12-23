@@ -30,5 +30,8 @@
         {{ block "main" . }}{{ end }}
     </main>
     {{ partial "footer.html" . }}
+    {{ if in site.MainSections .Section }}
+    <script src="{{ "js/stamps.js" | relURL }}" defer></script>
+    {{ end }}
 </body>
 </html>

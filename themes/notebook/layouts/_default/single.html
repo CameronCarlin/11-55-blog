@@ -1,5 +1,7 @@
 {{ define "main" }}
 <article class="post">
+    <div class="route-wrap">{{ partial "route.html" . }}</div>
+
     <header class="post-header">
         <h1 class="post-title">{{ .Title }}</h1>
         {{ if in site.MainSections .Section }}
@@ -7,9 +9,17 @@
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
             <span aria-hidden="true">&middot;</span>
             <span>{{ .ReadingTime }} min read</span>
+            {{ with .Params.grade }}
+            <span aria-hidden="true">&middot;</span>
+            <span class="grade" title="Difficulty">{{ . }}</span>
+            {{ end }}
+            {{ with .Params.style }}
+            <span aria-hidden="true">&middot;</span>
+            <span>{{ . }}</span>
+            {{ end }}
             {{ with .GetTerms "tags" }}
             <span aria-hidden="true">&middot;</span>
-            {{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+            {{ range . }}{{ partial "tag-sticker.html" . }}{{ end }}
             {{ end }}
         </div>
         {{ end }}
@@ -18,6 +28,18 @@
     <div class="prose">
         {{ .Content }}
     </div>
+
+    {{ if in site.MainSections .Section }}
+    <section class="stamps" aria-label="Stamps">
+        <h2 class="stamps-title">Stamp this page</h2>
+        <div class="stamp-row">
+            <button class="stamp" type="button" data-stamp="sent"><span class="stamp-face">Sent</span><span class="stamp-count">0</span></button>
+            <button class="stamp" type="button" data-stamp="cleared"><span class="stamp-face">Cleared</span><span class="stamp-count">0</span></button>
+            <button class="stamp" type="button" data-stamp="sealed"><span class="stamp-face">Sealed</span><span class="stamp-count">0</span></button>
+            <button class="stamp" type="button" data-stamp="kept"><span class="stamp-face">Kept</span><span class="stamp-count">0</span></button>
+        </div>
+    </section>
+    {{ end }}
 
     {{ $related := site.RegularPages.Related . | first 3 }}
     {{ with $related }}
@@ -32,5 +54,3 @@
     {{ end }}
 </article>
 {{ end }}
-
-
