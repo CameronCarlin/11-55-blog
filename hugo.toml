@@ -5,21 +5,22 @@ theme = 'notebook'
 relativeURLs = true
 
 [params]
-  description = 'Short thoughts, written just before lunch.' # placeholder — replace with a line about yourself
+  tagline = 'Short thoughts, written just before lunch.'
+
+# tag -> sticker colour, tag class, picture sticker. The first tag on a post is its main topic.
+# Topics not listed get a plain white tag and no picture.
+[params.topics]
+  climbing = { colour = "var(--hold-yellow)", class = "", sticker = "hold" }
+  photos = { colour = "var(--quest-orange)", class = "", sticker = "film" }
+  games = { colour = "var(--dash-blue)", class = "blue", sticker = "pad" }
+  keyboards = { colour = "var(--cut)", class = "", sticker = "keycap" }
+  scents = { colour = "var(--cut)", class = "", sticker = "bottle" }
+  minis = { colour = "var(--cut)", class = "", sticker = "die" }
+  painting = { colour = "var(--cut)", class = "", sticker = "pot" }
+  meta = { colour = "var(--cut)", class = "", sticker = "sandwich" }
 
 [pagination]
   pagerSize = 10
-
-[menus]
-  [[menus.main]]
-    name = 'About'
-    pageRef = '/about'
-    weight = 10
-
-  [[menus.main]]
-    name = 'Contact'
-    pageRef = '/contact'
-    weight = 20
 
 [markup]
   [markup.highlight]
