@@ -1,11 +1,5 @@
 {{ define "main" }}
-<section class="intro">
-    <h1>{{ .Title }}</h1>
-</section>
-
-<section class="post-list" aria-label="Posts">
-    {{ range .Paginator.Pages }}
-        {{ partial "post-item.html" . }}
-    {{ end }}
-</section>
+<div class="mast"><h1 class="h1">{{ .Title }}</h1></div>
+{{ $posts := .RegularPages }}{{ $n := len $posts }}
+<ol>{{ range $i, $p := $posts }}{{ partial "entry.html" (dict "page" $p "i" $i "last" (eq (add $i 1) $n) "latest" false) }}{{ end }}</ol>
 {{ end }}

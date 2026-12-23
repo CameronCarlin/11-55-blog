@@ -1,37 +1,32 @@
-<!DOCTYPE html>
-<html lang="{{ site.Language.Locale }}">
+<!doctype html>
+<html lang="en-us" data-theme="light">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-    {{ with .Description | default (.Summary | plainify) }}
-    <meta name="description" content="{{ truncate 160 . }}">
-    {{ end }}
-    <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | relURL }}" title="{{ site.Title }}">
-    <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
-    <script>
-        // Applied before first paint to avoid a theme flash.
-        (function () {
-            var saved = localStorage.getItem('theme');
-            var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', saved || system);
-        })();
-        function toggleTheme() {
-            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.tagline }}{{ end }}">
+<link rel="preload" href="{{ "fonts/vollkorn-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ "11-55.css" | relURL }}">
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}">{{ end }}
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    {{ partial "header.html" . }}
-    <main id="main" class="site-main">
-        {{ block "main" . }}{{ end }}
-    </main>
-    {{ partial "footer.html" . }}
-    {{ if in site.MainSections .Section }}
-    <script src="{{ "js/stamps.js" | relURL }}" defer></script>
-    {{ end }}
+<div class="site">
+<div class="sheet">
+{{ block "under" . }}<span class="holes" aria-hidden="true"></span>{{ end }}
+{{ partial "header.html" . }}
+{{ block "main" . }}{{ end }}
+{{ if ne .Kind "404" }}{{ partial "footer.html" . }}{{ end }}
+</div>
+</div>
+<script src="{{ "11-55.js" | relURL }}" defer></script>
+<script src="{{ "js/stamps.js" | relURL }}" defer></script>
+<script>
+document.querySelector('.lights')?.addEventListener('click',function(){
+var t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+document.documentElement.dataset.theme=t;
+try{localStorage.setItem('theme',t)}catch(e){}
+});
+</script>
 </body>
 </html>

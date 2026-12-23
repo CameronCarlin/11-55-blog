@@ -1,0 +1,2 @@
+{{- $k := index site.Params.topics (index (.Params.tags | default (slice "")) 0) | default dict -}}
+{{- return ($k.colour | default "var(--cut)") -}}

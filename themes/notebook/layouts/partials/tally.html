@@ -1,0 +1,7 @@
+{{- /* tally marks in fives */ -}}
+{{- $x := 3 }}{{ $d := "" -}}
+{{- range $i := seq . -}}
+{{- if eq (mod $i 5) 0 }}{{ $d = printf "%sM%d 21L%d 4" $d (sub $x 37) (sub $x 3) }}{{ $x = add $x 8 -}}
+{{- else }}{{ $d = printf "%sM%d 3l%d 19" $d $x (cond (eq (mod $i 2) 1) 1 -1) }}{{ $x = add $x 9 }}{{ end -}}
+{{- end -}}
+<svg viewBox="0 0 {{ $x }} 25" aria-hidden="true"><path d="{{ $d }}"/></svg>

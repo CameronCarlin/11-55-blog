@@ -1,6 +1,5 @@
-<footer class="site-footer">
-    <div class="site-footer-inner">
-        <span>&copy; {{ now.Year }} {{ site.Title }}</span>
-        <a href="{{ "index.xml" | relURL }}">RSS</a>
-    </div>
+<footer class="foot">
+{{ partial "lunch.html" . }}
+<p class="hand soft">11-55 is written by Cameron, five minutes at a time.</p>
+<a class="hand" href="{{ "/index.xml" | relURL }}">RSS</a>
 </footer>
